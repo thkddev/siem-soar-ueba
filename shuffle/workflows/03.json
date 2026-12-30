@@ -1,0 +1,2488 @@
+{
+  "name": "03 - Response Executor",
+  "configuration": {
+    "exit_on_error": false,
+    "start_from_top": false,
+    "skip_notifications": false
+  },
+  "is_valid": true,
+  "workflow_type": "",
+  "id": "0f6965ca-269e-4dfc-a824-2a2186949b12",
+  "start": "166cf826-3a9b-4423-9fee-f5879ac74e55",
+  "actions": [
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Change Me",
+      "name": "repeat_back_to_me",
+      "position": {
+        "x": 449.5,
+        "y": 446.1
+      },
+      "category": "",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "af2d5fc7-f267-4956-9767-d3a3fc7c0f1d",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "call",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "7b27a6df-5aeb-4a1d-8a3a-1aa6ff3c52f6",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "Hello world",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Add_Approval_Note",
+      "name": "POST",
+      "position": {
+        "x": -329.11513792559856,
+        "y": 133.5151928905231
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "44fd78e6-c6b6-4372-982a-6ecafc27255a",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "406a5b8a-10dc-467b-84f0-b911105dd860",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a979dd62-d59d-4187-b878-2259f25e6c5a",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"body\": \"Approval: Shuffle đã nhận quyết định Approved từ Jira.\",\n  \"public\": false\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "622c8301-a15f-4b56-869a-875e1d7724ae",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json\nContent-Type=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "55cd965d-5740-4091-aec9-0ea73229c067",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "b69c0054-dbdd-49ca-adb8-1d5125bd8871",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "78d01146-b90a-439b-a127-5c1c8332d329",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e3eb715f-8899-4472-bf6c-877649201b60",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "cc5247c7-63e5-419f-a3d9-f620c8758695",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4e6c8050-73d2-40a7-965b-4a124c553943",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Read_Approval_Decision",
+      "name": "repeat_back_to_me",
+      "position": {
+        "x": -594.4196702285121,
+        "y": 391.84981674108775
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "isStartNode": true,
+      "id": "166cf826-3a9b-4423-9fee-f5879ac74e55",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "call",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "11065080-febe-4980-bae0-86bbdef7482f",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$exec.decision",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Read_Jira_Ticket",
+      "name": "GET",
+      "position": {
+        "x": -134.1577137035742,
+        "y": 348.43329855393694
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "a91308a3-07fc-4669-954a-b7ad5ae8e47b",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "660ca9b6-ea1b-44c6-8f57-97b212beeed8",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "59e6d640-3e79-45a1-81d4-9f44e16db142",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept: application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "df5328a5-9bf6-4f71-9aab-2ac8fe606ded",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "f1ef3adc-22c4-4132-aafb-3cc0a4bf6436",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "34e0bc5e-0754-4ff1-9841-c4c084cb2569",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "303148a5-f302-4a17-952d-0ff668316d8e",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "6f9ed034-95d8-4503-a3f4-81aa2834a443",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "71bb141c-95d1-4da2-a0b0-c79d3726a5ee",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d0039ecc-a78b-4052-ac01-5bd350415146",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Verify_Jira_Approval",
+      "name": "GET",
+      "position": {
+        "x": 135.0514289305037,
+        "y": 285.4269034693655
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "94b6ac42-9bcf-4be3-85ab-6f1f37d62f93",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "2e2da612-2813-4fed-bfc0-1165b4ee8f83",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "1e9538c5-94f9-4fb6-8d34-614f2dcef7d3",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "0cdf9913-0995-483d-9c6f-cf37bc9002eb",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "6c166135-742f-494a-abe8-5cbb550ce6c3",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e72adf62-7e70-4857-a6f5-98b499cf3c86",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "04ad82ca-b884-4cbd-aa17-945998595519",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "77e77688-8a79-4d8e-a7c3-c56b4fc2a375",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "df833577-c7f6-49ce-bef3-400c2f978794",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "5155e124-ff54-4eb6-acae-235b2ccc5deb",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Check_Latest_Approval",
+      "name": "execute_python",
+      "position": {
+        "x": -106.95040673523654,
+        "y": 39.12917722967724
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "2c3b31ab-f1b6-4f6b-9a54-7a692d46517b",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "code",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "2e2770e1-48a2-459d-b824-8a93ba18e0aa",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "import json\nfrom datetime import datetime\n\ndef parse(value):\n    if isinstance(value, str):\n        return json.loads(value)\n    return value\n\n# Doc du lieu webhook\npayload = parse(self.full_execution.get(\"execution_argument\"))\n\nkey = payload[\"issue\"][\"key\"]\nstamp = payload[\"approval_completed\"]\n\ndt = datetime.strptime(\n    stamp,\n    \"%Y-%m-%dT%H:%M:%S.%f%z\"\n)\n\nwebhook_ms = round(dt.timestamp() * 1000)\n\n# Doc ket qua Verify Jira Approval\nmatches = []\n\nfor r in self.full_execution[\"results\"]:\n    label = r.get(\"action\", {}).get(\"label\", \"\")\n\n    if label.lower().replace(\"_\", \" \").strip() == \"verify jira approval\":\n        matches.append(parse(r[\"result\"]))\n\nif len(matches) != 1 or matches[0].get(\"status\") != 200:\n    raise ValueError(\"Kiem tra node Verify Jira Approval\")\n\nbody = parse(matches[0][\"body\"])\nrows = body.get(\"values\", [])\n\nif body.get(\"start\") != 0 or body.get(\"isLastPage\") is not True:\n    raise ValueError(\"Chua lay du cac trang\")\n\nif not rows or len(rows) != body.get(\"size\"):\n    raise ValueError(\"Danh sach approval trong hoac thieu\")\n\n# Tim approval moi nhat\ntimes = []\n\nfor row in rows:\n    times.append(int(row[\"createdDate\"][\"epochMillis\"]))\n\nnewest = max(times)\n\nif times.count(newest) != 1:\n    raise ValueError(\"Co nhieu approval cung thoi diem moi nhat\")\n\nlatest = rows[times.index(newest)]\n\n# Kiem tra quyet dinh\ndecision = str(\n    latest.get(\"finalDecision\") or \"unknown\"\n).lower()\n\ndone = (latest.get(\"completedDate\") or {}).get(\"epochMillis\")\n\n# Kiem tra dung ticket\nurl = body.get(\"_links\", {}).get(\"self\", \"\").split(\"?\")[0]\n\nticket_match = bool(key) and url.rstrip(\"/\").endswith(\n    \"/request/\" + key + \"/approval\"\n)\n\n# Doi chieu thoi gian va quyet dinh\ntime_match = done is not None and webhook_ms == int(done)\n\ndecision_match = (\n    str(payload.get(\"decision\", \"\")).lower() == decision\n)\n\napproved = decision == \"approved\" and done is not None\n\napproval_match = (\n    approved\n    and ticket_match\n    and time_match\n    and decision_match\n)\n\n# Tra ket qua\nprint(json.dumps({\n    \"issue_key\": key,\n    \"approval_id\": latest[\"id\"],\n    \"decision\": decision,\n    \"latest_approved\": approved,\n    \"webhook_ms\": webhook_ms,\n    \"jira_completed_ms\": done,\n    \"ticket_match\": ticket_match,\n    \"time_match\": time_match,\n    \"decision_match\": decision_match,\n    \"approval_match\": approval_match\n}))",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Check_Executed_Approval",
+      "name": "get_cache_value",
+      "position": {
+        "x": 178.0103346699842,
+        "y": 59.176666574768134
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "c9c972a2-7a27-4b7b-99dd-0a87a8254168",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "7d408681-ce43-47e7-a03a-f25b96ac7629",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "mss-response:$check_latest_approval.message.issue_key:$check_latest_approval.message.approval_id",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3d0994c9-b8da-46e9-98b8-b469d818f843",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Validate_Source_IP",
+      "name": "execute_python",
+      "position": {
+        "x": 365.59755639904915,
+        "y": 67.76844772266439
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "6779976c-a51d-4ac2-a42b-23db18bc4623",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "code",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "16bdc957-fd13-4ad3-b780-f3c564eca217",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "\"\"\"Validate a single source IP for evidence review in Shuffle Workflow 03.\"\"\"\nimport ipaddress\nimport json\nimport re\n\nmatches = [\n    row for row in self.full_execution.get(\"results\", [])\n    if re.sub(r\"[^a-z0-9]\", \"\", (row.get(\"action\", {}).get(\"label\") or \"\").lower())\n    == \"readjiraticket\"\n]\nif len(matches) != 1:\n    raise ValueError(\"Cần đúng một kết quả Read Jira Ticket\")\n\nresponse = matches[0][\"result\"]\nif isinstance(response, str):\n    response = json.loads(response)\nif response.get(\"status\") != 200:\n    raise ValueError(\"Không đọc được ticket Jira\")\nissue = response[\"body\"]\nif isinstance(issue, str):\n    issue = json.loads(issue)\nfields = issue[\"fields\"]\nvalue = fields.get(\"customfield_10060\")\noption = fields.get(\"customfield_10134\")\naction = option.get(\"value\") if isinstance(option, dict) else None\nout = {\n    \"issue_key\": issue[\"key\"],\n    \"source_ip\": None,\n    \"ip_version\": None,\n    \"validation_passed\": False,\n    \"ip_status\": \"invalid\",\n}\n\nif value is None or (isinstance(value, str) and value.strip() in (\"\", \"-\")):\n    out[\"ip_status\"] = \"missing\"\n    out[\"validation_passed\"] = action == \"Monitor Only\"\n    out[\"reason\"] = \"Không có IP nguồn trong trường Jira\"\nelse:\n    try:\n        if not isinstance(value, str) or \"%\" in value:\n            raise ValueError(\"Cần một địa chỉ IP đơn\")\n        addr = ipaddress.ip_address(value.strip())\n        if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:\n            addr = addr.ipv4_mapped\n        out.update(\n            source_ip=str(addr), ip_version=addr.version, ip_status=\"valid\",\n            validation_passed=True, reason=\"Địa chỉ hợp lệ để đối chiếu bằng chứng\",\n        )\n    except ValueError:\n        out[\"reason\"] = \"Source IP phải là một địa chỉ IPv4 hoặc IPv6 hợp lệ\"\n\nprint(json.dumps(out, ensure_ascii=False))\n",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Validate_Response_Target",
+      "name": "execute_python",
+      "position": {
+        "x": 446.78571428571433,
+        "y": 232.61458861483854
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "e0b20e4f-4133-477a-b537-051b80d2050d",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "code",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "8f118563-ba5e-4aa3-94eb-3ba5cb1733e6",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "# Shuffle Tools / Execute Python - chỉ kiểm tra, không gọi firewall.\nimport ipaddress\nimport json\nimport re\n\nresults = self.full_execution.get(\"results\", [])\n\ndef parse(value):\n    return json.loads(value) if isinstance(value, str) else value\n\ndef normalize_ip(value):\n    if value is None or (isinstance(value, str) and value.strip() in (\"\", \"-\")):\n        return None\n    if not isinstance(value, str) or \"%\" in value:\n        raise ValueError(\"Cần một địa chỉ IP đơn\")\n    addr = ipaddress.ip_address(value.strip())\n    if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:\n        addr = addr.ipv4_mapped\n    return str(addr)\n\ndef read_result(name, records):\n    matches = []\n    for record in records:\n        label = record.get(\"action\", {}).get(\"label\") or \"\"\n        if re.sub(\"[^a-z0-9]\", \"\", label.lower()) == name:\n            matches.append(record)\n    if len(matches) != 1:\n        raise ValueError(\"Thiếu hoặc trùng kết quả node \" + name)\n    result = parse(matches[0][\"result\"])\n    if result.get(\"success\") is not True:\n        raise ValueError(\"Node chưa thành công: \" + name)\n    return result\n\njira = read_result(\"readjiraticket\", results)\nif jira.get(\"status\") != 200:\n    raise ValueError(\"Không đọc được ticket Jira\")\nissue = parse(jira[\"body\"])\nkey = issue[\"key\"]\nfields = issue[\"fields\"]\napproval = parse(read_result(\"checklatestapproval\", results)[\"message\"])\nip_check = parse(read_result(\"validatesourceip\", results)[\"message\"])\nip = ip_check.get(\"source_ip\")\nagent = fields.get(\"customfield_10094\")\nalert_id = fields.get(\"customfield_10097\")\n\nout = {\n    \"issue_key\": key, \"agent_name\": agent, \"agent_id\": None,\n    \"alert_id\": alert_id, \"source_ip\": ip,\n    \"approval_id\": approval.get(\"approval_id\"),\n    \"evidence_match\": False, \"target_match\": False,\n    \"mode\": \"dry_run\", \"execute_response\": False\n}\n\n# Chỉ đối chiếu log mẫu. Máy ghi log có thể khác máy cần xử lý.\ntry:\n    if not key or key != approval.get(\"issue_key\") or key != ip_check.get(\"issue_key\"):\n        raise ValueError(\"Mã ticket không khớp\")\n    if approval.get(\"approval_match\") is not True or not out[\"approval_id\"]:\n        raise ValueError(\"Chưa xác minh lần duyệt\")\n    if ip_check.get(\"validation_passed\") is not True or normalize_ip(fields.get(\"customfield_10060\")) != ip:\n        raise ValueError(\"IP chưa được xác minh\")\n    blocks = fields[\"customfield_10099\"][\"content\"]\n    if len(blocks) != 1 or blocks[0][\"type\"] != \"codeBlock\":\n        raise ValueError(\"Cần đúng một bản ghi JSON\")\n    raw = json.loads(\"\".join(part[\"text\"] for part in blocks[0][\"content\"]))\n    agent_id = raw[\"agent\"][\"id\"]\n    out[\"agent_id\"] = agent_id\n    if not isinstance(agent_id, str) or not agent_id.strip() or not agent or agent != raw[\"agent\"][\"name\"]:\n        raise ValueError(\"Agent ID thiếu hoặc Agent Name không khớp\")\n    if not raw.get(\"id\") or (alert_id and raw[\"id\"] != alert_id):\n        raise ValueError(\"Alert ID thiếu trong log hoặc không khớp\")\n    out[\"alert_id\"] = raw[\"id\"]\n    rule_description = fields.get(\"customfield_10096\")\n    if rule_description and raw[\"rule\"][\"description\"] != rule_description:\n        raise ValueError(\"Mô tả rule không khớp\")\n    data = raw[\"data\"]\n    win_ip = ((data.get(\"win\") or {}).get(\"eventdata\") or {}).get(\"ipAddress\")\n    sources = {normalize_ip(v) for v in (data.get(\"srcip\"), data.get(\"src_ip\"), win_ip)}\n    sources.discard(None)\n    if sources != ({ip} if ip is not None else set()):\n        raise ValueError(\"IP nguồn trong log và trong ticket không khớp\")\n    out[\"evidence_match\"] = True\n    out[\"reason\"] = \"Khớp log mẫu. Chưa có đích phản ứng được duyệt riêng.\"\nexcept (KeyError, IndexError, AttributeError, TypeError, json.JSONDecodeError):\n    out[\"reason\"] = \"Thiếu trường hoặc Raw Wazuh Alert không đúng cấu trúc\"\nexcept ValueError as err:\n    out[\"reason\"] = str(err)\n\nprint(json.dumps(out, ensure_ascii=False))\n",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Determine_Response_Action",
+      "name": "execute_python",
+      "position": {
+        "x": 934.3384336081622,
+        "y": 155.1312267452473
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "fbab03c8-4f56-4398-8d61-b95d0b15238d",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "code",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "9873527e-3465-4dd3-b4cb-06c99392c12d",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "# Shuffle Tools / Execute Python - chỉ kiểm tra, không gọi firewall.\nimport json\nimport re\n\n# Điền mã của đúng một ticket kiểm thử để thử ghi SOAR Status. Để trống khi chạy thử.\nJIRA_STATUS_DEMO_ISSUE = \"\"\nJIRA_BASE_URL = \"https://example.atlassian.net\"\n\nresults = self.full_execution.get(\"results\", [])\n\ndef parse(value):\n    return json.loads(value) if isinstance(value, str) else value\n\ndef read_result(name, records):\n    matches = []\n    for record in records:\n        label = record.get(\"action\", {}).get(\"label\") or \"\"\n        if re.sub(\"[^a-z0-9]\", \"\", label.lower()) == name:\n            matches.append(record)\n    if len(matches) != 1:\n        raise ValueError(\"Thiếu hoặc trùng kết quả node \" + name)\n    result = parse(matches[0][\"result\"])\n    if result.get(\"success\") is not True:\n        raise ValueError(\"Node chưa thành công: \" + name)\n    return result\n\ndef option_value(field):\n    value = field.get(\"value\") if isinstance(field, dict) else None\n    return value.strip() if isinstance(value, str) else \"\"\n\njira = read_result(\"readjiraticket\", results)\nif jira.get(\"status\") != 200:\n    raise ValueError(\"Không đọc được ticket Jira\")\nissue = parse(jira[\"body\"])\nfields = issue[\"fields\"]\nrequested = option_value(fields.get(\"customfield_10134\"))\ndestination = fields.get(\"customfield_10135\")\ndestination = destination.strip() if isinstance(destination, str) else \"\"\naction_status = option_value(fields.get(\"customfield_10136\"))\nsoar_status = option_value(fields.get(\"customfield_10137\"))\n\ntarget = parse(read_result(\"validateresponsetarget\", results)[\"message\"])\ncache = read_result(\"checkexecutedapproval\", results)\nkey = target.get(\"issue_key\")\napproval_id = target.get(\"approval_id\")\nexpected = f\"mss-response:{key}:{approval_id}\"\nout = {\n    \"issue_key\": key, \"approval_id\": approval_id,\n    \"agent_name\": target.get(\"agent_name\"), \"agent_id\": target.get(\"agent_id\"),\n    \"response_action\": requested, \"response_target\": destination,\n    \"action_status\": action_status, \"soar_status\": soar_status,\n    \"approval_bound_to_request\": False,\n    \"preview\": None,\n    \"mode\": \"dry_run\", \"execute_response\": False,\n    \"action\": \"STOP\"\n}\nif target.get(\"mode\") != \"dry_run\" or target.get(\"execute_response\") is not False:\n    out[\"reason\"] = \"Chỉ hỗ trợ chạy thử\"\nelif not key or issue.get(\"key\") != key:\n    out[\"reason\"] = \"Mã ticket Jira không khớp\"\nelif target.get(\"evidence_match\") is not True:\n    out[\"reason\"] = target.get(\"reason\") or \"Chưa khớp bằng chứng\"\nelif not key or not approval_id or cache.get(\"key\") != expected:\n    out[\"reason\"] = \"Khóa cache không khớp ticket và lần duyệt\"\nelif cache.get(\"found\") is True:\n    out[\"action\"] = \"SKIP_ALREADY_PROCESSED\"\n    out[\"reason\"] = \"Đã có khóa xử lý\"\nelif cache.get(\"found\") is not False:\n    out[\"reason\"] = \"Không xác định được trạng thái cache\"\nelse:\n    # Dữ liệu hiện tại trên ticket có thể đã đổi sau khi duyệt.\n    # Không dùng kết quả xem trước để ghi cache hoặc thực thi.\n    out[\"cache_status\"] = \"UNCONFIRMED\"\n    if not all((requested, destination, action_status, soar_status)):\n        out[\"reason\"] = \"Thiếu dữ liệu trong bốn trường phản ứng của Jira\"\n    elif action_status != \"Not Started\" or soar_status != \"Pending\":\n        out[\"reason\"] = \"Ca thử yêu cầu Action Status = Not Started và SOAR Status = Pending\"\n    elif requested == \"Monitor Only\":\n        if destination != target.get(\"agent_name\") or destination != fields.get(\"customfield_10094\"):\n            out[\"reason\"] = \"Đích theo dõi không khớp agent trên ticket và log mẫu\"\n        else:\n            out[\"preview\"] = \"MONITOR_ONLY\"\n            out[\"action\"] = \"REVIEW_ONLY\"\n            out[\"reason\"] = \"Đích theo dõi khớp. Chưa xác minh cache và nội dung lúc duyệt.\"\n    else:\n        out[\"action\"] = \"REVIEW_ONLY\"\n        out[\"reason\"] = \"Cần SOC xem xét. Ca thử chỉ hỗ trợ Monitor Only.\"\n\n# Chuẩn bị payload. Node HTTP riêng dùng write_jira để quyết định có gửi PUT.\nout[\"jira_update_preview\"] = None\nout[\"write_jira\"] = False\nif out[\"action\"] == \"REVIEW_ONLY\" and out[\"preview\"] == \"MONITOR_ONLY\":\n    try:\n        meta = read_result(\"readjiraeditmeta\", results)\n        out[\"editmeta_status\"] = meta.get(\"status\")\n        if meta.get(\"status\") != 200:\n            raise ValueError(f\"Read Jira Editmeta trả HTTP {meta.get('status')}\")\n        expected_url = f\"{JIRA_BASE_URL}/rest/api/3/issue/{key}/editmeta\"\n        if str(meta.get(\"url\", \"\")).split(\"?\")[0].rstrip(\"/\") != expected_url:\n            raise ValueError(\"URL Read Jira Editmeta thiếu hoặc không khớp ticket\")\n        metadata = parse(meta[\"body\"])[\"fields\"]\n        status_field = metadata.get(\"customfield_10137\")\n        if not isinstance(status_field, dict):\n            raise ValueError(\"Jira không liệt kê SOAR Status trong fields của editmeta\")\n        if \"set\" not in (status_field.get(\"operations\") or []):\n            raise ValueError(\"SOAR Status có trong editmeta nhưng thiếu thao tác set\")\n        candidates = []\n        for opt in status_field.get(\"allowedValues\") or []:\n            if option_value(opt) == \"Manual Review\" and opt.get(\"id\"):\n                candidates.append(str(opt[\"id\"]))\n        if len(candidates) != 1:\n            raise ValueError(\"Không tìm thấy đúng một lựa chọn Manual Review có ID\")\n        out[\"jira_update_preview\"] = {\n            \"from\": soar_status,\n            \"to\": \"Manual Review\",\n            \"body\": {\"fields\": {\"customfield_10137\": {\"value\": \"Manual Review\"}}}\n        }\n        out[\"write_jira\"] = (\n            re.fullmatch(r\"[A-Z][A-Z0-9_]*-[1-9][0-9]*\", JIRA_STATUS_DEMO_ISSUE) is not None\n            and key == JIRA_STATUS_DEMO_ISSUE\n        )\n    except (TypeError, KeyError, AttributeError, json.JSONDecodeError):\n        out[\"preview_reason\"] = \"Read Jira Editmeta thiếu body.fields hoặc dữ liệu JSON không hợp lệ\"\n    except ValueError as err:\n        out[\"preview_reason\"] = str(err)\nprint(json.dumps(out, ensure_ascii=False))\n",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Read_Jira_Editmeta",
+      "name": "GET",
+      "position": {
+        "x": 649.1955615014867,
+        "y": 161.23834663677297
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "da3e1567-e809-4fde-ae8a-bbce1b4737b1",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "cdcf753c-a4f4-44a3-ae66-27990f8d6851",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "74445d53-2aaf-4916-9af1-70a28e351b5e",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept: application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "77a86a5d-8a25-4e33-a9c4-034fff1d40a6",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "3b704cea-091a-4e5a-883b-022d7c66ead6",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3c40597b-f116-4e8b-9f18-48a65a6d5e52",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "86a1deb6-098c-41ee-a0b4-e0fdfee3bcbc",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "1c96d346-24fa-4edc-bcc6-045dba033d56",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4363a1fe-78fb-48ba-b754-fbea4087834f",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4bb25a9e-dfc7-4602-a4ea-3e8454a0cb7d",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Update_Jira_Response_Status",
+      "name": "PUT",
+      "position": {
+        "x": 852.7989430131324,
+        "y": 346.64254320883055
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "7f880ff5-b98e-4e3f-95b3-00f0dc6b0f62",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "7c797a74-e8f6-4fe0-b5f9-7117ed840a56",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "08599d96-a371-4a95-b8f5-1738083565f8",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$determine_response_action.message.jira_update_preview.body",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "34dc5873-643e-46ed-94f2-416ec2cfa311",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Content-Type: application/json\nAccept: application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "193addb5-5b20-4a34-82f7-a8b21f73a823",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "c609914d-c355-4dac-961e-00c27fe25f29",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "766d193e-e501-4697-8b66-8405a07cba6f",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "fe98a57b-e918-43b6-b613-a57e492e320d",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "18946ccc-2ea2-4a49-84f8-2ece36a97101",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "6aaa5636-0055-4a7d-9cfc-7899b6299618",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "app_name": "Webhook",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Webhook_1",
+      "name": "Webhook",
+      "position": {
+        "x": -749.9285714285716,
+        "y": 176.1
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "WEBHOOK",
+      "priority": 0,
+      "id": "1e522a71-fadc-4423-8cd0-2ae02b5b6c6b",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "bf137c3b-c7b9-4eae-abd9-5ee5a72cb7f5",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "tmp",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "37d7774c-75f4-4c0c-9255-e22feba5eafc",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_headers",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0f56f22b-6469-49b1-b0b6-d0e3a7d7cd6f",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "custom_response_body",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "105b8c43-d112-4f9f-90e2-20d6b1c7f16d",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "await_response",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4323a457-7043-424f-b332-34bddf2aa9ff",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "v1",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "stopped"
+    }
+  ],
+  "branches": [
+    {
+      "id": "17d78a1c-7f38-4940-9127-8be87a780dca",
+      "source_id": "1e522a71-fadc-4423-8cd0-2ae02b5b6c6b",
+      "destination_id": "166cf826-3a9b-4423-9fee-f5879ac74e55",
+      "label": "",
+      "conditions": []
+    },
+    {
+      "id": "484a9b71-bceb-4806-a7b7-d2e9a2c708dc",
+      "source_id": "166cf826-3a9b-4423-9fee-f5879ac74e55",
+      "destination_id": "a91308a3-07fc-4669-954a-b7ad5ae8e47b",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "e89ffdce-7608-49f7-bda5-749a37190c14",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$exec.decision",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "da701d84-3dbd-404a-91c9-c495f2e7a279",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "6ef048c3-f7a4-43cd-9b79-50ced36a7281",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "Approved",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "1f39cac9-f654-4f63-b3cb-6b081829499e",
+      "source_id": "a91308a3-07fc-4669-954a-b7ad5ae8e47b",
+      "destination_id": "94b6ac42-9bcf-4be3-85ab-6f1f37d62f93",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "44f7b62c-e4b9-4faa-ab82-4b1797ba43f0",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$read_jira_ticket.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "98b83a15-b7df-473f-82eb-03f7026c5e94",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "c4dc5c43-5b71-4b81-a119-c37d8ffc4ece",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "200",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "4d79f406-4d0d-4c70-b6cc-62600595cfd9",
+      "source_id": "94b6ac42-9bcf-4be3-85ab-6f1f37d62f93",
+      "destination_id": "2c3b31ab-f1b6-4f6b-9a54-7a692d46517b",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "9fa66bbc-f94c-4978-b782-371dbcda721b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$verify_jira_approval.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "67699479-5c77-4d1a-b1a5-0f91d6c9d9f2",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "a94ee53f-ccc9-46e6-878e-1e0f5ca9f232",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "200",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "64dee24b-8ff1-44ca-bbdf-3bc6d8db0deb",
+      "source_id": "2c3b31ab-f1b6-4f6b-9a54-7a692d46517b",
+      "destination_id": "c9c972a2-7a27-4b7b-99dd-0a87a8254168",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "b7340936-5dd0-4ae1-bd15-a5b286366e55",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_latest_approval.success.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "588b401c-daf8-4133-91f4-1c8884e9c8f9",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "d07b9460-04af-48de-9d4f-06dc39d81229",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bb1ede60-468a-4e55-8b1a-a1fc470d8818",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_latest_approval.message.approval_match",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "27bddb2b-8be9-4e0a-a5f4-ca294100d5bd",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "2c51f0fd-7dfc-4792-8b50-1568566c7bc2",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "67f1a887-d845-4bc5-843a-b48028bc6f1b",
+      "source_id": "c9c972a2-7a27-4b7b-99dd-0a87a8254168",
+      "destination_id": "6779976c-a51d-4ac2-a42b-23db18bc4623",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "ddbf7594-48ee-48ac-ab58-abefbf446a93",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_executed_approval.success",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "a17f48d8-e07b-4b4d-9260-edff91137ba2",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "fc3e520b-4e61-482e-876d-66f531fd2d7f",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "42c95cd0-8c98-4159-be23-6b4cf100bdca",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_executed_approval.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "e1e885b2-abb8-4f51-9a57-cfc90af2183b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "def56969-fc94-43ad-b3b3-dd2e02d57273",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "0279293e-afcd-4ca0-90d2-dcc67e13f59f",
+      "source_id": "6779976c-a51d-4ac2-a42b-23db18bc4623",
+      "destination_id": "e0b20e4f-4133-477a-b537-051b80d2050d",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "3a170743-2cec-48c3-9769-5c06a1fb8094",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$validate_source_ip.success",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "5625b63d-9547-4b0e-8475-8494225ebcb9",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bd194e9e-175b-40c6-8d97-2e475419914d",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bda49e38-6bdd-4d23-bb46-2df6068639c3",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$validate_source_ip.message.validation_passed",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "13d5262f-0f1f-422d-9917-0d90d09bf738",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "9b54f923-6aab-49ec-9ffb-b0a1f11175da",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecc897e7-8b52-41c1-945b-0b89530419f7",
+      "source_id": "e0b20e4f-4133-477a-b537-051b80d2050d",
+      "destination_id": "da3e1567-e809-4fde-ae8a-bbce1b4737b1",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "3c0d3278-317c-4a6d-9394-be829efeec64",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$validate_response_target.success",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "22a0a9a0-fd2b-4a74-8175-9591b9e3a0ca",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "1938c707-8533-493e-9961-b9d7c52f010c",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "37c987e6-6c35-40af-8ae2-3cf98c73698c",
+      "source_id": "da3e1567-e809-4fde-ae8a-bbce1b4737b1",
+      "destination_id": "fbab03c8-4f56-4398-8d61-b95d0b15238d",
+      "label": "",
+      "conditions": []
+    },
+    {
+      "id": "8beb6fba-6324-48f4-a4ed-e623164928c1",
+      "source_id": "fbab03c8-4f56-4398-8d61-b95d0b15238d",
+      "destination_id": "7f880ff5-b98e-4e3f-95b3-00f0dc6b0f62",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "35eee185-4b40-4d92-89c4-e4d667bd5aab",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$determine_response_action.success",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "ccb2ae5c-0f42-4143-8bca-4b2363bc0e62",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "67a80247-7d19-4756-acb9-2d8c066d9f37",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "d77c0f7c-1830-4953-994a-aa13a8a9d3b1",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$determine_response_action.message.write_jira",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "aa91180b-6578-4a98-880d-4b3e370cb053",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "feee9fbb-fb0c-4d93-9177-0265b26d9e90",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    }
+  ],
+  "public": false,
+  "owner": "",
+  "org_id": "",
+  "description": "",
+  "comments": [],
+  "workflow_variables": [],
+  "example_argument": "",
+  "errors": []
+}

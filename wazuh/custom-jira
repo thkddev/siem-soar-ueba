@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+
+import os
+import base64
+import json
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime
+
+JIRA_EMAIL = os.environ.get("JIRA_EMAIL", "")
+JIRA_PROJECT_KEY = os.environ.get("JIRA_PROJECT_KEY", "")
+JIRA_ISSUE_TYPE_ID = os.environ.get("JIRA_ISSUE_TYPE_ID", "")
+
+LOG_FILE = "/var/ossec/logs/custom-jira.log"
+
+
+def write_log(message):
+    timestamp = datetime.now().isoformat(timespec="seconds")
+    with open(LOG_FILE, "a", encoding="utf-8") as log:
+        log.write(f"{timestamp} {message}\n")
+
+
+def paragraph(text):
+    return {
+        "type": "paragraph",
+        "content": [
+            {
+                "type": "text",
+                "text": str(text)
+            }
+        ]
+    }
+
+
+def main():
+    if not all((JIRA_EMAIL, JIRA_PROJECT_KEY, JIRA_ISSUE_TYPE_ID)):
+        write_log("ERROR: Missing Jira environment settings")
+        return 1
+    if len(sys.argv) < 4:
+        write_log("ERROR: Missing integration arguments")
+        return 1
+
+    alert_file = sys.argv[1]
+    api_token = sys.argv[2]
+    jira_base_url = sys.argv[3].rstrip("/")
+
+    with open(alert_file, "r", encoding="utf-8") as file:
+        alert = json.load(file)
+
+    rule = alert.get("rule", {})
+    agent = alert.get("agent", {})
+    data = alert.get("data", {})
+
+    rule_id = rule.get("id", "unknown")
+    rule_level = rule.get("level", "unknown")
+    rule_description = rule.get("description", "Wazuh alert")
+    rule_groups = ", ".join(rule.get("groups", []))
+
+    agent_id = agent.get("id", "unknown")
+    agent_name = agent.get("name", "unknown")
+    agent_ip = agent.get("ip", "unknown")
+
+    alert_id = alert.get("id", "unknown")
+    timestamp = alert.get("timestamp", "unknown")
+    location = alert.get("location", "unknown")
+    full_log = str(alert.get("full_log", "Not available"))
+
+    # Tránh gửi raw log quá lớn vào Jira
+    full_log = full_log[:20000]
+
+    summary = (
+        f"[Wazuh][Level {rule_level}][Rule {rule_id}] "
+        f"{rule_description}"
+    )[:255]
+
+    description_content = [
+        paragraph(f"Wazuh Alert ID: {alert_id}"),
+        paragraph(f"Time: {timestamp}"),
+        paragraph(f"Rule ID: {rule_id}"),
+        paragraph(f"Rule level: {rule_level}"),
+        paragraph(f"Rule description: {rule_description}"),
+        paragraph(f"Rule groups: {rule_groups}"),
+        paragraph(f"Agent ID: {agent_id}"),
+        paragraph(f"Agent name: {agent_name}"),
+        paragraph(f"Agent IP: {agent_ip}"),
+        paragraph(f"Location: {location}"),
+        paragraph("Raw log:"),
+        {
+            "type": "codeBlock",
+            "attrs": {
+                "language": "json"
+            },
+            "content": [
+                {
+                    "type": "text",
+                    "text": full_log
+                }
+            ]
+        }
+    ]
+
+    payload = {
+        "fields": {
+            "project": {
+                "key": JIRA_PROJECT_KEY
+            },
+            "issuetype": {
+                "id": JIRA_ISSUE_TYPE_ID
+            },
+            "summary": summary,
+            "description": {
+                "type": "doc",
+                "version": 1,
+                "content": description_content
+            }
+        }
+    }
+
+    fields = payload["fields"]
+    source_ip = data.get("srcip")
+
+    if str(alert.get("rule", {}).get("id")) == "100120":
+        source_ip = data.get("src_ip") or source_ip
+        vpn_agent_name = (alert.get("agent") or {}).get("name")
+        if vpn_agent_name:
+            fields["customfield_10094"] = vpn_agent_name
+        username = data.get("username") or "Không có dữ liệu"
+        vpn_source_ip = source_ip or "Không có dữ liệu"
+        event_time = data.get("event_time") or ""
+        alert_start_time = "Không có dữ liệu"
+        if event_time:
+            try:
+                alert_start_time = datetime.fromisoformat(event_time).strftime(
+                    "%d %b %Y, %H:%M"
+                )
+            except ValueError:
+                alert_start_time = event_time
+
+        fields["description"]["content"][0:0] = [
+            {
+                "type": "paragraph",
+                "content": [{"type": "text", "text": f"Alert Start Time: {alert_start_time}"}],
+            },
+            {
+                "type": "paragraph",
+                "content": [{"type": "text", "text": f"Username: {username}"}],
+            },
+            {
+                "type": "paragraph",
+                "content": [{"type": "text", "text": f"Source IP: {vpn_source_ip}"}],
+            },
+        ]
+
+    if data.get("username"):
+        fields["customfield_10093"] = data["username"]
+
+    if alert.get("full_log"):
+        fields["customfield_10100"] = alert["full_log"]
+
+    fields["customfield_10099"] = {
+        "type": "doc",
+        "version": 1,
+        "content": [
+            {
+                "type": "codeBlock",
+                "attrs": {"language": "json"},
+                "content": [
+                    {
+                        "type": "text",
+                        "text": json.dumps(alert, ensure_ascii=False, indent=2),
+                    }
+                ],
+            }
+        ],
+    }
+
+    if source_ip:
+        fields["customfield_10060"] = source_ip
+
+    correlation_rules = {
+        "100120": ("vpn", ("username", "src_ip")),
+    }
+
+    rule_id = str(alert.get("rule", {}).get("id", ""))
+    correlation_config = correlation_rules.get(rule_id)
+    customer_by_location = {
+        "/var/log/vpn-events.json": "customer-a",
+        "/var/log/vpn-events-b.json": "customer-b",
+    }
+    customer_id = customer_by_location.get(alert.get("location"), "")
+
+    if correlation_config:
+        event_type, field_names = correlation_config
+        values = [str(data.get(name) or "").strip() for name in field_names]
+
+        if customer_id and all(values):
+            payload["fields"]["customfield_10101"] = ":".join(
+                ["mss", "corr", customer_id, event_type, *values]
+            )
+
+    credentials = f"{JIRA_EMAIL}:{api_token}"
+    authorization = base64.b64encode(
+        credentials.encode("utf-8")
+    ).decode("ascii")
+
+    request = urllib.request.Request(
+        url=f"{jira_base_url}/rest/api/3/issue",
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "Authorization": f"Basic {authorization}",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        }
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            response_body = response.read().decode("utf-8")
+            result = json.loads(response_body)
+            write_log(
+                f"SUCCESS: Created Jira issue {result.get('key')} "
+                f"for Wazuh alert {alert_id}"
+            )
+            return 0
+
+    except urllib.error.HTTPError as error:
+        response_body = error.read().decode("utf-8", errors="replace")
+        write_log(
+            f"ERROR: Jira HTTP {error.code}: {response_body}"
+        )
+        return 1
+
+    except Exception as error:
+        write_log(f"ERROR: {type(error).__name__}: {error}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

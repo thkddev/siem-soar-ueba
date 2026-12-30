@@ -1,0 +1,348 @@
+{
+  "name": "MSS - Create UEBA Incident",
+  "trigger": {
+    "component": "TRIGGER",
+    "type": "jira.incoming.webhook",
+    "schemaVersion": 1,
+    "value": {
+      "searchOrProvide": "none",
+      "jql": null
+    },
+    "conditions": [],
+    "children": []
+  },
+  "components": [
+    {
+      "component": "CONDITION",
+      "type": "jira.condition.container.block",
+      "schemaVersion": 1,
+      "value": null,
+      "conditions": [],
+      "children": [
+        {
+          "component": "CONDITION_BLOCK",
+          "type": "jira.condition.if.block",
+          "schemaVersion": 1,
+          "value": {
+            "conditionMatchType": "ALL"
+          },
+          "conditions": [
+            {
+              "component": "CONDITION",
+              "type": "jira.comparator.condition",
+              "schemaVersion": 1,
+              "value": {
+                "first": "{{webhookData.detector}}",
+                "second": "UEBA-SSH_Login_Activity_Anomaly",
+                "operator": "EQUALS"
+              },
+              "conditions": [],
+              "children": []
+            }
+          ],
+          "children": [
+            {
+              "component": "ACTION",
+              "type": "jira.issue.create",
+              "schemaVersion": 12,
+              "value": {
+                "operations": [
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "summary"
+                    },
+                    "fieldType": "summary",
+                    "type": "SET",
+                    "value": "[UEBA] SSH Login Activity Anomaly - {{webhookData.entity}}"
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "description"
+                    },
+                    "fieldType": "description",
+                    "type": "SET",
+                    "value": "Tài khoản: {{webhookData.entity}}\nSố lượt SSH đăng nhập thành công: {{webhookData.login_count}}\nAnomaly grade: {{webhookData.anomaly_grade}}\nConfidence: {{webhookData.confidence}}\nThời điểm phát hiện: {{webhookData.detection_time}}"
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "project"
+                    },
+                    "fieldType": "project",
+                    "type": "SET",
+                    "value": {
+                      "type": "ID",
+                      "value": "REPLACE_WITH_PROJECT_ID"
+                    }
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "issuetype"
+                    },
+                    "fieldType": "issuetype",
+                    "type": "SET",
+                    "value": {
+                      "type": "ID",
+                      "value": "REPLACE_WITH_ISSUE_TYPE_ID"
+                    }
+                  },
+                  {
+                    "field": {
+                      "type": "NAME",
+                      "value": "Response Action"
+                    },
+                    "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                    "type": "SET",
+                    "value": {
+                      "type": "NAME",
+                      "value": "Monitor Only"
+                    }
+                  },
+                  {
+                    "field": {
+                      "type": "NAME",
+                      "value": "SOAR Status"
+                    },
+                    "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                    "type": "SET",
+                    "value": {
+                      "type": "NAME",
+                      "value": "Pending"
+                    }
+                  }
+                ],
+                "advancedFields": "{\n  \"fields\": {\n    \"customfield_10136\": {\"value\": \"Not Started\"}\n  }\n}",
+                "sendNotifications": false
+              },
+              "conditions": [],
+              "children": []
+            },
+            {
+              "component": "BRANCH",
+              "type": "jira.issue.related",
+              "schemaVersion": 1,
+              "value": {
+                "relatedType": "recentlycreated",
+                "jql": "",
+                "linkTypes": [],
+                "onlyUpdatedIssues": false,
+                "similarityLimit": 40,
+                "compareValue": 0
+              },
+              "conditions": [],
+              "children": [
+                {
+                  "component": "ACTION",
+                  "type": "jira.edit.request.type",
+                  "schemaVersion": 1,
+                  "value": {
+                    "requestType": {
+                      "type": "NAME",
+                      "value": "Report a system problem"
+                    },
+                    "sendNotifications": true
+                  },
+                  "conditions": [],
+                  "children": []
+                },
+                {
+                  "component": "ACTION",
+                  "type": "jira.issue.outgoing.webhook",
+                  "schemaVersion": 1,
+                  "value": {
+                    "sendIssue": false,
+                    "contentType": "custom",
+                    "customBody": "{\n  \"issue\": {\n    \"key\": \"{{issue.key}}\"\n  },\n  \"detector\": \"{{webhookData.detector}}\",\n  \"entity\": \"{{webhookData.entity}}\",\n  \"window_start\": \"{{webhookData.window_start}}\",\n  \"window_end\": \"{{webhookData.window_end}}\"\n}",
+                    "method": "POST",
+                    "responseEnabled": false,
+                    "continueOnErrorEnabled": false,
+                    "url": "REPLACE_WITH_SHUFFLE_WEBHOOK_URL",
+                    "headers": [
+                      {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "conditions": [],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "CONDITION_BLOCK",
+          "type": "jira.condition.if.block",
+          "schemaVersion": 1,
+          "value": {
+            "conditionMatchType": "ALL"
+          },
+          "conditions": [],
+          "children": [
+            {
+              "component": "CONDITION",
+              "type": "jira.comparator.condition",
+              "schemaVersion": 1,
+              "value": {
+                "first": "{{webhookData.detector}}",
+                "second": "User_Authentication_Failure_Anomaly",
+                "operator": "EQUALS"
+              },
+              "conditions": [],
+              "children": []
+            },
+            {
+              "component": "ACTION",
+              "type": "jira.issue.create",
+              "schemaVersion": 12,
+              "value": {
+                "operations": [
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "summary"
+                    },
+                    "fieldType": "summary",
+                    "type": "SET",
+                    "value": "[UEBA] SSH Failure Anomaly - {{webhookData.entity}}"
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "description"
+                    },
+                    "fieldType": "description",
+                    "type": "SET",
+                    "value": "Detector: {{webhookData.detector}}\nTài khoản: {{webhookData.entity}}\nAnomaly grade: {{webhookData.anomaly_grade}}\nConfidence: {{webhookData.confidence}}\nSố lần đăng nhập thất bại: {{webhookData.failed_login_count}}\nThời điểm phát hiện: {{webhookData.detection_time}}"
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "project"
+                    },
+                    "fieldType": "project",
+                    "type": "SET",
+                    "value": {
+                      "type": "ID",
+                      "value": "REPLACE_WITH_PROJECT_ID"
+                    }
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "issuetype"
+                    },
+                    "fieldType": "issuetype",
+                    "type": "SET",
+                    "value": {
+                      "type": "ID",
+                      "value": "REPLACE_WITH_ISSUE_TYPE_ID"
+                    }
+                  },
+                  {
+                    "field": {
+                      "type": "ID",
+                      "value": "labels"
+                    },
+                    "fieldType": "labels",
+                    "type": "SET",
+                    "value": [
+                      {
+                        "type": "NAME",
+                        "value": "ueba"
+                      }
+                    ]
+                  },
+                  {
+                    "field": {
+                      "type": "NAME",
+                      "value": "Response Action"
+                    },
+                    "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                    "type": "SET",
+                    "value": {
+                      "type": "NAME",
+                      "value": "Monitor Only"
+                    }
+                  },
+                  {
+                    "field": {
+                      "type": "NAME",
+                      "value": "SOAR Status"
+                    },
+                    "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+                    "type": "SET",
+                    "value": {
+                      "type": "NAME",
+                      "value": "Pending"
+                    }
+                  }
+                ],
+                "advancedFields": "{\n  \"fields\": {\n    \"customfield_10136\": {\"value\": \"Not Started\"}\n  }\n}",
+                "sendNotifications": false
+              },
+              "conditions": [],
+              "children": []
+            },
+            {
+              "component": "BRANCH",
+              "type": "jira.issue.related",
+              "schemaVersion": 1,
+              "value": {
+                "relatedType": "recentlycreated",
+                "jql": "",
+                "linkTypes": [],
+                "onlyUpdatedIssues": false,
+                "similarityLimit": 40,
+                "compareValue": 0
+              },
+              "conditions": [],
+              "children": [
+                {
+                  "component": "ACTION",
+                  "type": "jira.edit.request.type",
+                  "schemaVersion": 1,
+                  "value": {
+                    "requestType": {
+                      "type": "NAME",
+                      "value": "Report a system problem"
+                    },
+                    "sendNotifications": true
+                  },
+                  "conditions": [],
+                  "children": []
+                },
+                {
+                  "component": "ACTION",
+                  "type": "jira.issue.outgoing.webhook",
+                  "schemaVersion": 1,
+                  "value": {
+                    "sendIssue": false,
+                    "contentType": "custom",
+                    "customBody": "{\n  \"issue\": {\n    \"key\": \"{{issue.key}}\"\n  },\n  \"detector\": \"{{webhookData.detector}}\",\n  \"entity\": \"{{webhookData.entity}}\",\n  \"window_start\": \"{{webhookData.window_start}}\",\n  \"window_end\": \"{{webhookData.window_end}}\"\n}",
+                    "method": "POST",
+                    "responseEnabled": false,
+                    "continueOnErrorEnabled": false,
+                    "url": "REPLACE_WITH_SHUFFLE_WEBHOOK_URL",
+                    "headers": [
+                      {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "conditions": [],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

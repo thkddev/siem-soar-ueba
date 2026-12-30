@@ -1,0 +1,77 @@
+{
+  "name": "MSS - Forward Wazuh Incidents to Shuffle",
+  "canOtherRuleTrigger": false,
+  "trigger": {
+    "component": "TRIGGER",
+    "type": "jira.issue.event.trigger:created",
+    "schemaVersion": 1,
+    "value": {
+      "eventKey": "jira:issue_created",
+      "issueEvent": "issue_created",
+      "eventFilters": [
+        "REPLACE_WITH_JIRA_EVENT_SCOPE"
+      ]
+    },
+    "conditions": [
+      {
+        "component": "CONDITION",
+        "type": "jira.comparator.condition",
+        "schemaVersion": 1,
+        "value": {
+          "first": "{{issue.summary}}",
+          "second": "\\[Rule (100100|100120|5715)\\]",
+          "operator": "REGEX_CONTAINS"
+        },
+        "conditions": [],
+        "children": []
+      }
+    ],
+    "children": []
+  },
+  "components": [
+    {
+      "component": "CONDITION",
+      "type": "jira.jql.condition",
+      "schemaVersion": 1,
+      "value": "project = MSS AND issuetype = 10003",
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "ACTION",
+      "type": "jira.edit.request.type",
+      "schemaVersion": 1,
+      "value": {
+        "requestType": {
+          "type": "NAME",
+          "value": "Report a system problem"
+        },
+        "sendNotifications": true
+      },
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "ACTION",
+      "type": "jira.issue.outgoing.webhook",
+      "schemaVersion": 1,
+      "value": {
+        "sendIssue": false,
+        "contentType": "custom",
+        "customBody": "{\n  \"issue\": {\n    \"key\": \"{{issue.key}}\"\n  }\n}",
+        "method": "POST",
+        "responseEnabled": false,
+        "continueOnErrorEnabled": false,
+        "url": "REPLACE_WITH_SHUFFLE_ALERT_WEBHOOK_URL",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "conditions": [],
+      "children": []
+    }
+  ]
+}

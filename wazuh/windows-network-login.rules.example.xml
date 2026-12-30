@@ -1,0 +1,9 @@
+<group name="windows_authentication,">
+  <rule id="100191" level="5">
+    <if_sid>60122</if_sid>
+    <field name="win.system.eventID">^4625$</field>
+    <field name="win.eventdata.logonType">^3$</field>
+    <field name="win.eventdata.ipAddress" type="pcre2">^192\.0\.2\.10$</field>
+    <description>SOC - Windows network login failed from $(win.eventdata.ipAddress)</description>
+  </rule>
+</group>

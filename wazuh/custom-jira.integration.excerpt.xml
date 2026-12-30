@@ -1,0 +1,4 @@
+<integration>
+  <name>custom-jira</name>
+  <rule_id>100100,100120</rule_id>
+</integration>

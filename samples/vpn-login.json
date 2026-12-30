@@ -1,0 +1,8 @@
+{
+  "event_type": "vpn_login",
+  "outcome": "success",
+  "username": "vpn-demo",
+  "src_ip": "192.0.2.10",
+  "event_time": "2026-12-06T21:50:00+07:00",
+  "session_id": "vpn-demo-example-001"
+}

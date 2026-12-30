@@ -1,0 +1,9 @@
+<group name="local,">
+  <rule id="100100" level="10">
+    <if_sid>60602</if_sid>
+    <field name="win.system.eventID">^100$</field>
+    <field name="win.system.providerName" type="pcre2">^Wazuh-Event-Demo$</field>
+    <description>Jira event: Windows application error detected</description>
+    <group>jira_event_demo,</group>
+  </rule>
+</group>

@@ -1,0 +1,1054 @@
+{
+  "name": "04 - Case Watchdog",
+  "configuration": {
+    "exit_on_error": false,
+    "start_from_top": false,
+    "skip_notifications": false
+  },
+  "is_valid": true,
+  "workflow_type": "",
+  "id": "5816438c-1697-490d-b9f1-e28b2fffb4a1",
+  "start": "8de67252-2c89-4cf5-b034-16f60359d553",
+  "actions": [
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Change Me",
+      "name": "repeat_back_to_me",
+      "position": {
+        "x": 1771.6161583751082,
+        "y": 564.8129529322106
+      },
+      "category": "",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "ce21d9be-92b8-4cbe-8a7d-e3cdb8160618",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "call",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "591d778c-169e-41ac-af75-a7b3fbed2fc8",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "Hello world",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Find_Overdue_Tickets",
+      "name": "GET",
+      "position": {
+        "x": -11.743782394726615,
+        "y": 161.79988980854213
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "isStartNode": true,
+      "id": "8de67252-2c89-4cf5-b034-16f60359d553",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "80f1cc87-043a-48d0-a4b8-333c0ae20bd5",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "99899116-0738-48af-87ab-0bb219585076",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "dcf22cdb-9db1-4c8c-b244-17e355f101d8",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "66f9b267-c1c3-4d8e-8b15-5bd5a86ade55",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "6c78513f-2378-4272-bda1-fd842815ec7e",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "87868af3-84d9-423f-83e9-e870ed866047",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4d061468-52ab-40d3-a281-4551779ff4b6",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "c8b7e5d1-e399-42be-b0b9-1b4b305e43bd",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d29d5cf9-1bd4-4319-9ace-2959dcb29b02",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Check_Watchdog_Reminder",
+      "name": "get_cache_value",
+      "position": {
+        "x": 229.36770286477713,
+        "y": 348.078933132384
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "6b3e71d9-3928-40c2-a630-6ed3744319d8",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e1e834bf-6103-41f8-b6e5-1b2b174915e3",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "mss-watchdog-open:$find_overdue_tickets.body.issues.#0.key",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3ac2f7e8-511e-4c0c-8365-15b2ec76f0e9",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "jira-watchdog",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Add_Watchdog_Note",
+      "name": "POST",
+      "position": {
+        "x": 509.1801713109499,
+        "y": 354.9036274847297
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "bc4f1eb0-7ea7-438a-9a6e-58f46385be41",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "7f444d6a-8687-4acb-81bc-4cbc7932e1a4",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "56e97e31-0ab0-45bf-be39-818a625cace1",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"body\": \"Case Watchdog: Ticket vẫn Open và đã được tạo ít nhất 10 phút. Vui lòng kiểm tra.\",\n  \"public\": false\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4e600aaf-7e3c-4169-8515-07110c269e2c",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json\nContent-Type=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "5766c5d6-2499-40b0-bc60-40acd1a37bf9",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "9099be03-5bda-432f-8998-b71c3150c0af",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0efffe37-7eb2-495d-bd58-9e31f0a042c8",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "249f6e17-a351-4cfa-b9da-728d0f503f10",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d43eb4f6-4fdf-4ead-b4c6-2b60623f7548",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "46d6635d-84d4-448f-8ab2-0b3556e79e72",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Mark_Watchdog_Reminded",
+      "name": "set_cache_value",
+      "position": {
+        "x": 779.8930472873282,
+        "y": 331.01719725151986
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "709bc60c-6443-4f9b-aff6-61c4d47061dc",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "f58ef3ab-743b-4198-b67b-98b827725ce7",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "mss-watchdog-open:$find_overdue_tickets.body.issues.#0.key",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "value",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0d0ba820-52e5-4eb5-abe8-fc8c0342b93c",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "done",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "32fc552b-35b5-4fe2-9c75-cae89433dc12",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "jira-watchdog",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "app_name": "Schedule",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Schedule_1",
+      "name": "Schedule",
+      "position": {
+        "x": -239.26130932962565,
+        "y": 343.52913689748686
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SCHEDULE",
+      "priority": 0,
+      "id": "9403dc1a-03a3-48f4-87b3-f676312d5a8d",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "cron",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "75c32725-aacf-49c2-838a-6a8659ef2316",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "*/10 * * * *",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "execution_argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3cc634a1-b010-413e-96d1-15cc39d5014f",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "stopped"
+    },
+    {
+      "app_name": "Shuffle Workflow",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Shuffle_Workflow_1",
+      "name": "Shuffle Workflow",
+      "position": {
+        "x": 309.60390290757454,
+        "y": 104.02429407795302
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SUBFLOW",
+      "priority": 0,
+      "id": "43cacdb8-94c0-4fc5-8537-8f606d3a8c8b",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "workflow",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "bdfff392-0e14-4cea-ab20-96241e5e2816",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "e6193244-6ac3-4e44-9546-6a62de4b5fc2",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "44bd3a3c-ea75-4c4b-a96a-fb2b96402d68",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "$find_overdue_tickets.body.issues.#",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "user_apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "acdecc0b-9387-430e-acef-54fb6f94c9bb",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "startnode",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d771b1b2-cf70-429c-b46c-a71585b53947",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "2fe6dd8b-e258-439d-9557-f54d2574f713",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "check_result",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "c5b179d1-9784-4067-8f4e-744dee7731ed",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_override",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "1ddc4153-013a-4f48-a427-fa8f3b53a532",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "uninitialized"
+    }
+  ],
+  "branches": [
+    {
+      "id": "01c2f20a-55a5-4968-a9b7-b1eb8ff1e3ab",
+      "source_id": "6b3e71d9-3928-40c2-a630-6ed3744319d8",
+      "destination_id": "bc4f1eb0-7ea7-438a-9a6e-58f46385be41",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "7d584e04-5812-45f4-968b-d9058543a42e",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_watchdog_reminder.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "5547197b-0892-4f21-a599-ddda3c35d513",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "468c59f7-445d-44e8-aa37-e8d06eaa6831",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "05cb5f71-3261-45fd-9fd4-81fcc4a156ea",
+      "source_id": "bc4f1eb0-7ea7-438a-9a6e-58f46385be41",
+      "destination_id": "709bc60c-6443-4f9b-aff6-61c4d47061dc",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "cb980083-1cbf-4f4f-a1c5-bdf2a794f697",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$add_watchdog_note.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "737dfe78-14a1-4386-9789-e0f879a0fcab",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "b2498286-83d6-4031-9cb5-07fb540a74b3",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "201",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "f83865df-1369-4a2b-9a9f-1ec28243e780",
+      "source_id": "9403dc1a-03a3-48f4-87b3-f676312d5a8d",
+      "destination_id": "8de67252-2c89-4cf5-b034-16f60359d553",
+      "label": "",
+      "conditions": []
+    },
+    {
+      "id": "a4947d58-324a-4aa2-bfe1-07c9981149f4",
+      "source_id": "8de67252-2c89-4cf5-b034-16f60359d553",
+      "destination_id": "43cacdb8-94c0-4fc5-8537-8f606d3a8c8b",
+      "label": "",
+      "conditions": []
+    }
+  ],
+  "public": false,
+  "owner": "",
+  "org_id": "",
+  "description": "",
+  "comments": [],
+  "workflow_variables": [],
+  "example_argument": "",
+  "errors": []
+}

@@ -1,0 +1,47 @@
+{
+  "name": "MSS - Approval Decision",
+  "trigger": {
+    "component": "TRIGGER",
+    "type": "jira.approval.completed.trigger",
+    "schemaVersion": 1,
+    "value": {
+      "eventFilters": [
+        "REPLACE_WITH_JIRA_EVENT_SCOPE"
+      ]
+    },
+    "conditions": [],
+    "children": []
+  },
+  "components": [
+    {
+      "component": "ACTION",
+      "type": "codebarrel.action.log",
+      "schemaVersion": 1,
+      "value": "Ticket {{issue.key}} | Quyết định {{approval.decision}}",
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "ACTION",
+      "type": "jira.issue.outgoing.webhook",
+      "schemaVersion": 1,
+      "value": {
+        "sendIssue": false,
+        "contentType": "custom",
+        "customBody": "{\n  \"issue\": {\n    \"key\": \"{{issue.key}}\"\n  },\n  \"decision\": \"{{approval.decision}}\",\n  \"approval_completed\": \"{{approval.completedDate.format(\"yyyy-MM-dd'T'HH:mm:ss.SSSZ\")}}\"\n}",
+        "method": "POST",
+        "responseEnabled": false,
+        "continueOnErrorEnabled": false,
+        "url": "REPLACE_WITH_SHUFFLE_APPROVAL_WEBHOOK_URL",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "conditions": [],
+      "children": []
+    }
+  ]
+}

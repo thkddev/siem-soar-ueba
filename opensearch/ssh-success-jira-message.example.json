@@ -1,0 +1,10 @@
+{
+  "detector": "UEBA-SSH_Login_Activity_Anomaly",
+  "entity": "{{ctx.results.0.hits.hits.0._source.entity.0.value}}",
+  "anomaly_grade": "{{ctx.results.0.hits.hits.0._source.anomaly_grade}}",
+  "confidence": "{{ctx.results.0.hits.hits.0._source.confidence}}",
+  "login_count": "{{ctx.results.0.hits.hits.0._source.feature_data.0.data}}",
+  "window_start": "{{ctx.results.0.hits.hits.0._source.data_start_time}}",
+  "window_end": "{{ctx.results.0.hits.hits.0._source.data_end_time}}",
+  "detection_time": "{{ctx.results.0.hits.hits.0._source.data_end_time}}"
+}

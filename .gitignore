@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+*.bak
+*.bak-*
+__pycache__/
+.venv/
+private/
+.codex_doc_review/

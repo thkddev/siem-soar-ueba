@@ -1,0 +1,100 @@
+{
+  "type": "monitor",
+  "schema_version": 8,
+  "name": "UEBA SSH Failure",
+  "monitor_type": "query_level_monitor",
+  "enabled": false,
+  "schedule": {
+    "period": {
+      "interval": 10,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "search": {
+        "indices": [
+          ".opendistro-anomaly-results*"
+        ],
+        "query": {
+          "size": 1,
+          "query": {
+            "bool": {
+              "filter": [
+                {
+                  "range": {
+                    "execution_end_time": {
+                      "from": "{{period_end}}||-10m",
+                      "to": "{{period_end}}",
+                      "include_lower": true,
+                      "include_upper": true,
+                      "boost": 1
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "detector_id": {
+                      "value": "REPLACE_WITH_DETECTOR_ID",
+                      "boost": 1
+                    }
+                  }
+                }
+              ],
+              "adjust_pure_negative": true,
+              "boost": 1
+            }
+          },
+          "sort": [
+            {
+              "anomaly_grade": {
+                "order": "desc"
+              }
+            },
+            {
+              "confidence": {
+                "order": "desc"
+              }
+            }
+          ],
+          "aggregations": {
+            "max_anomaly_grade": {
+              "max": {
+                "field": "anomaly_grade"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "query_level_trigger": {
+        "name": "SSH Failure Anomaly Threshold",
+        "severity": "3",
+        "condition": {
+          "script": {
+            "source": "return ctx.results != null && ctx.results.length > 0 && ctx.results[0].aggregations != null && ctx.results[0].aggregations.max_anomaly_grade != null && ctx.results[0].hits.total.value > 0 && ctx.results[0].hits.hits[0]._source != null && ctx.results[0].hits.hits[0]._source.confidence != null && ctx.results[0].aggregations.max_anomaly_grade.value != null && ctx.results[0].aggregations.max_anomaly_grade.value > 0.7 && ctx.results[0].hits.hits[0]._source.confidence > 0.3",
+            "lang": "painless"
+          }
+        },
+        "actions": [
+          {
+            "name": "Send UEBA Incident to Jira",
+            "destination_id": "REPLACE_WITH_CHANNEL_ID",
+            "message_template": {
+              "source": "{\n  \"detector\": \"User_Authentication_Failure_Anomaly\",\n  \"entity\": \"{{ctx.results.0.hits.hits.0._source.entity.0.value}}\",\n  \"anomaly_grade\": \"{{ctx.results.0.hits.hits.0._source.anomaly_grade}}\",\n  \"confidence\": \"{{ctx.results.0.hits.hits.0._source.confidence}}\",\n  \"failed_login_count\": \"{{ctx.results.0.hits.hits.0._source.feature_data.0.data}}\",\n  \"window_start\": \"{{ctx.results.0.hits.hits.0._source.data_start_time}}\",\n  \"window_end\": \"{{ctx.results.0.hits.hits.0._source.data_end_time}}\",\n  \"detection_time\": \"{{ctx.results.0.hits.hits.0._source.data_end_time}}\"\n}",
+              "lang": "mustache"
+            },
+            "throttle_enabled": false,
+            "subject_template": {
+              "source": "Alerting Notification action",
+              "lang": "mustache"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

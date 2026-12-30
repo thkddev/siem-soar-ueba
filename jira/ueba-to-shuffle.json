@@ -1,0 +1,9 @@
+{
+  "issue": {
+    "key": "{{issue.key}}"
+  },
+  "detector": "{{webhookData.detector}}",
+  "entity": "{{webhookData.entity}}",
+  "window_start": "{{webhookData.window_start}}",
+  "window_end": "{{webhookData.window_end}}"
+}

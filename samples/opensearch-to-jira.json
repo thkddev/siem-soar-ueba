@@ -1,0 +1,10 @@
+{
+  "detector": "User_Authentication_Failure_Anomaly",
+  "entity": "demo-user-a",
+  "anomaly_grade": "1.0",
+  "confidence": "0.36",
+  "failed_login_count": "5",
+  "detection_time": "1796986800000",
+  "window_start": "1796986500000",
+  "window_end": "1796986800000"
+}

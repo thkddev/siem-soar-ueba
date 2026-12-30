@@ -1,0 +1,4454 @@
+{
+  "name": "01 - Jira Alert Processor MVP",
+  "configuration": {
+    "exit_on_error": false,
+    "start_from_top": false,
+    "skip_notifications": false
+  },
+  "is_valid": true,
+  "workflow_type": "",
+  "id": "19c111db-f1a6-4fd0-86d2-e22ede8f9280",
+  "start": "a7dd90f9-462c-44cc-b6f6-66f51ef86aef",
+  "actions": [
+    {
+      "app_name": "Jira",
+      "app_version": "1.1.0",
+      "app_id": "eb0c5e572e14ac1140a8355ba93c0d76",
+      "is_valid": true,
+      "label": "Jira_1",
+      "name": "post_list_all_issues",
+      "position": {
+        "x": 201.77775190312613,
+        "y": -39.314510994952386
+      },
+      "category": "Cases",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "f87dfc28-0b24-45cf-aad7-527183e56482",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "username_basic",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": true,
+          "configuration": true,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "7615453d-99ea-4339-92fe-87ebea2b4ec0",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password_basic",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": true,
+          "configuration": true,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "666e2138-8a61-4ade-8579-87857d22ef86",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": true,
+          "configuration": true,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "338cba19-cb5f-4775-a0b7-5599e0a4ce51",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "fac1512a-d9ee-4515-a78d-04bda4e38320",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"jql\": \"key = DEMO-2\",\n  \"maxResults\": 1,\n  \"fields\": [\"summary\", \"status\"]\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "jql",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "8baedea9-5ae1-45db-894d-a0c1ccbad680",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a3d317d4-f720-4707-95a9-e4a2d48e75c1",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json\nContent-Type=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "queries",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3e881f3c-95a6-4288-aace-03de22731755",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "ssl_verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "fe7d528f-1523-4af9-bc1d-92807e537543",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "STATIC_VALUE",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "460e3d17-b8b3-4e80-900f-846cba943e6b",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "False",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "http_1",
+      "name": "GET",
+      "position": {
+        "x": 690.4427091554118,
+        "y": 425.2251919249866
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "isStartNode": true,
+      "id": "a7dd90f9-462c-44cc-b6f6-66f51ef86aef",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "3122fd86-b8f9-4327-8005-ec89bfd3272d",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4bf5ee5a-3aad-4135-bef4-874932663ccb",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "61a35eb2-5914-4867-bc48-6abf20e18ca5",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "2066b10e-6526-49fa-80ae-5b921a8f0cd2",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "9227d64a-570d-4bab-bcd5-a2f8802cdeca",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "50673410-8236-4b2b-b406-8a8a22e8ccdb",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4e55d3fc-a25a-4104-bf4d-fd467dfff2b2",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "06f63a82-0b35-4a4d-af3a-352e1c77dbc0",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "20b695d4-4e19-4100-89a9-7b6c103dc085",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Add_Internal_Note",
+      "name": "POST",
+      "position": {
+        "x": 1174.9730673854776,
+        "y": 637.5241408802119
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "258f21de-b3d1-4993-8cd1-b5468d084bef",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "95c7ce5b-6935-4ddd-b5a1-37b31c98cd9e",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "562e1acc-c561-4923-9e3b-57aec9b9e037",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"body\": \"Shuffle đã đọc thành công ticket $http_1.body.key\",\n  \"public\": false\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "eab07627-9c58-41b5-9b50-814a2d75e3d1",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json\nContent-Type=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "0708878f-ca57-44ad-ba07-11ef81a5538b",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "86481043-4bd2-4116-b0ab-54eb346a44e7",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a9fd84f4-2f05-4633-bfe4-3fe6fd0173b1",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "463cab37-9631-4c13-ac55-9935978ed93f",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "6bcb7ce3-c434-402e-b561-7578cb90b664",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "db9ed35f-433c-4182-9b9a-4933d5a270ac",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Virustotal_v3",
+      "app_version": "1.1.0",
+      "app_id": "7ea4a8ac1dbc114c3f67e1e47dd87cc4",
+      "is_valid": true,
+      "label": "Virustotal_v3_1",
+      "name": "get_an_ip_address_report",
+      "position": {
+        "x": 1971.16110355518,
+        "y": 111.45527940292287
+      },
+      "category": "Intel",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "f0d7cb9a-a143-46fc-b598-f4e45f348457",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": true,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "1ecdd75d-10cc-4fa9-ac39-b9a55c3a1f0f",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": true,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "f428ec54-7227-41a3-8345-1d0b5db5a98b",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "ip",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "fe02c875-40ef-47fa-b340-794e30958132",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$http_1.body.fields.customfield_10060",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0689c121-6339-4b7b-8c27-44373cf6f051",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "queries",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "2883e820-f3ce-466f-b53f-defcc57de14c",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "ssl_verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "ac68cde0-ffe0-41a5-b33e-037517f113e5",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "cf18aa40-52d4-49c8-a718-337adc86eafc",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "False",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Add_VirusTotal_Note",
+      "name": "POST",
+      "position": {
+        "x": 1896.4863285676759,
+        "y": -59.54633713524462
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "21a409c4-38c2-4196-a52c-cf0ac0064943",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "b42e8b28-e75c-472b-9a02-81db0ee9ebab",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3559c621-4c62-4925-a036-1b3486723b08",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"body\": \"VirusTotal - IP: $virustotal_v3_1.body.data.id | Malicious: $virustotal_v3_1.body.data.attributes.last_analysis_stats.malicious | Suspicious: $virustotal_v3_1.body.data.attributes.last_analysis_stats.suspicious | Harmless: $virustotal_v3_1.body.data.attributes.last_analysis_stats.harmless\",\n  \"public\": false\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "95210c64-b3e3-406c-b8e2-483932525343",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json\nContent-Type=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "bfbdfe83-110b-4a39-a5da-46e812faaa2b",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "6571537d-3300-4ee4-9fe7-e9db6daa4d95",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "7069efa5-0e2a-473a-baa0-4349313690d3",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a690eced-50a5-4efb-b6ec-240a43059cf1",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3623fe41-413d-4d9c-812e-c63f66e0479d",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "57d69a72-65f4-4219-b4d3-239ea7d0f9af",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Check_Processed_Ticket",
+      "name": "get_cache_value",
+      "position": {
+        "x": 940.8456978262311,
+        "y": 428.6297856639383
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d7afc91f-9fb6-44fc-8465-e7b8965086a1",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "mss-vt-processed:$http_1.body.id",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "b041a947-d86d-4656-8c97-f0ea611810df",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "harmless",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Check_Source_IP",
+      "name": "regex_capture_group",
+      "position": {
+        "x": 1164.923162394914,
+        "y": 432.04213284011104
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "ab424bf2-79fa-4b02-af9c-5e76a0e624d5",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "input_data",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "7a5afeb8-68ef-4257-81e6-89128b4284e5",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "ip=$http_1.body.fields.customfield_10060",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "regex",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a1e962df-9324-4c2f-be87-c280b81fdf72",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "^ip=(?!(?:0|10|127|22[4-9]|23[0-9]|24[0-9]|25[0-5])\\.|100\\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\\.|169\\.254\\.|172\\.(?:1[6-9]|2[0-9]|3[01])\\.|192\\.(?:0\\.(?:0|2)|88\\.99|168)\\.|198\\.(?:18|19|51\\.100)\\.|203\\.0\\.113\\.)(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Mark_Processed_-_VirusTotal",
+      "name": "set_cache_value",
+      "position": {
+        "x": 2033.1798670334817,
+        "y": -36.841016707585624
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "a819a94d-2ddf-48ba-a603-85c594611945",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "949dd7b3-f327-4d58-9256-39c7c83b1ec6",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "mss-vt-processed:$http_1.body.id",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "value",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "b774b31b-87ab-4707-b7ce-02f827362fda",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "done",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "66dcdffb-30cf-444d-8223-7667e808684f",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "harmless",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Mark_Processed_-_Internal_Note",
+      "name": "set_cache_value",
+      "position": {
+        "x": 1506.1578800121983,
+        "y": 635.6455143517575
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "842bae0e-b4fb-446e-8bfd-698f971b3973",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3234d4ab-d358-42b6-a055-d44d34e71c85",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "mss-vt-processed:$http_1.body.id",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "value",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "661d9d51-0574-418d-ac17-53d9f62ab34c",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "done",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "c2330665-f358-4759-9398-977a895b8ad0",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "harmless",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Find_Related_Ticket",
+      "name": "get_cache_value",
+      "position": {
+        "x": 977.3334294285835,
+        "y": 240.23894786155654
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "c672f333-e168-4698-9aa6-2e0cbd976595",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "8cf4522c-0f84-443b-a9d9-cc6803f93744",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$http_1.body.fields.customfield_10101",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "41706be1-b25d-4de5-9c11-73145b41b469",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "jira-correlation-v2",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Save_First_Ticket",
+      "name": "set_cache_value",
+      "position": {
+        "x": 590.9059076816592,
+        "y": 263.301735798748
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "2206bd04-bf87-4fa6-8b7c-532c8952dd08",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d4d3e19d-d3bc-4bd6-970b-a6adc3746045",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$http_1.body.fields.customfield_10101",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "value",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "41b360dd-9629-43ba-9ea8-4dd25807d404",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$http_1.body.key",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e474bffa-5d45-4d64-95c2-a52fd5a72c7c",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "jira-correlation-v2",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Link_Related_Tickets",
+      "name": "POST",
+      "position": {
+        "x": 1120.454694323209,
+        "y": -14.09901127498733
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "1d292d0d-4ee6-4dbd-aafe-6de0730b34d6",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "574bb746-dc3c-425a-bcd6-5b5ce1511136",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "body",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "724bdecb-4a4a-4ab5-b89b-404eb92c02ac",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"type\": {\"name\": \"Relates\"},\n  \"inwardIssue\": {\"key\": \"$http_1.body.key\"},\n  \"outwardIssue\": {\"key\": \"$find_related_ticket.value\"}\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "b9c7e527-401d-4de5-b657-12dc6e83d8b4",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "Accept=application/json\nContent-Type=application/json",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "85b50cdd-18c0-492c-8f70-b43b8caf1aa8",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "a119ddec-bb01-4786-bb52-c8602e2168a5",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "919f2d70-f434-4b09-a84f-8087b6d34766",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "b3e6aee2-9a71-4518-ad1e-f33aff7c9bd1",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "5b9941c6-5613-450c-bc28-902059ae264f",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4da27537-4dcd-4327-a74a-916ad737b678",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "10",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Change Me",
+      "name": "repeat_back_to_me",
+      "position": {
+        "x": 342.524963264529,
+        "y": -88.87526411263961
+      },
+      "category": "",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "ee149713-f770-4c1e-ac6b-28981fd926a8",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "call",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a91b6afc-a8fd-4957-83ab-c5a91fa1b0f6",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "Hello world",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Save_New_Anchor",
+      "name": "set_cache_value",
+      "position": {
+        "x": 978.5033282790092,
+        "y": 104.6247262111872
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "35f155bf-cc41-4033-9f16-b91d6c265a79",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "key",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e23f0012-6055-49e5-8695-127565144991",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$http_1.body.fields.customfield_10101",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "value",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "c7a35c68-fcee-425f-9017-96a82476f6fd",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "$http_1.body.key",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "category",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "15bfafa9-c17b-46a9-9d68-a358c844ca8a",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "jira-correlation-v2",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "http",
+      "app_version": "1.4.0",
+      "app_id": "ebfe7d5c80000676588f86731db0a555",
+      "is_valid": true,
+      "label": "Read_Anchor_Ticket",
+      "name": "GET",
+      "position": {
+        "x": 582.6490362221292,
+        "y": 99.62696550004532
+      },
+      "category": "Network",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "3d68bf34-a1fa-4238-8cb5-0fe35b47f503",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "71c7feb0-55e7-4b89-8470-5bf5e85f2141",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "headers",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "023fc9f0-8cae-40e8-8973-6d85c749edd7",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "username",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "b6085b4f-b36d-4d90-b29d-0646ea65900a",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "password",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "is_valid": false,
+          "id": "96df374d-5c56-40d0-a3f7-0a1bf5da8c2d",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "verify",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "65efca9e-018a-46be-91aa-06995f14caef",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "http_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "84225b7e-0aba-4736-9d62-5358e51fa993",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "https_proxy",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "806a14eb-f792-4401-8c4a-fb9d325695f1",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "timeout",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "74f50bef-f7f8-440f-8ab7-53213bb88e0a",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "to_file",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "78242fe3-448f-47a3-9cb1-0e83b0c58a2b",
+          "schema": {
+            "type": "bool"
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    },
+    {
+      "app_name": "Shuffle Tools",
+      "app_version": "1.2.0",
+      "app_id": "3e2bdf9d5069fe3f4746c29d68785a6a",
+      "is_valid": true,
+      "label": "Check_Correlation_Window",
+      "name": "repeat_back_to_me",
+      "position": {
+        "x": 799.1471495794926,
+        "y": -8.462577011026248
+      },
+      "category": "AI",
+      "execution_delay": 0,
+      "run_magic_output": false,
+      "run_magic_input": false,
+      "id": "9adb47e8-e441-459d-8cba-eedbd1976cae",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "call",
+          "multiline": true,
+          "multiselect": false,
+          "variant": "",
+          "required": true,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3da6248b-5739-40f8-a036-13f5b21ba88e",
+          "schema": {
+            "type": "string"
+          },
+          "description": "",
+          "example": "",
+          "value": "{% python %}\nfrom datetime import datetime\n\nanchor_time = \"$read_anchor_ticket.body.fields.created\"\ncurrent_time = \"$http_1.body.fields.created\"\n\ntry:\n    anchor = datetime.strptime(anchor_time, \"%Y-%m-%dT%H:%M:%S.%f%z\")\n    current = datetime.strptime(current_time, \"%Y-%m-%dT%H:%M:%S.%f%z\")\n    elapsed = (current - anchor).total_seconds()\nexcept ValueError:\n    print(\"skip\")\nelse:\n    if elapsed < 0:\n        print(\"skip\")\n    elif elapsed <= 7200:\n        print(\"link\")\n    else:\n        print(\"refresh\")\n{% endpython %}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "authentication_id": "",
+      "execution_variable": {
+        "name": "",
+        "id": "",
+        "value": "",
+        "description": ""
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "app_name": "Webhook",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Webhook_1",
+      "name": "Webhook",
+      "position": {
+        "x": 442.01542602314885,
+        "y": 440.0154511510705
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "WEBHOOK",
+      "priority": 0,
+      "id": "e8c588e0-c456-4380-b16d-88bc2f4be78e",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "url",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "1e579c3e-603f-4de3-82c0-15d97b11d8ec",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "tmp",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "54330a29-cf91-4a4d-8d2a-271b41cd1487",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_headers",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "5e58a675-2df3-47c3-9f94-f2073f1ce286",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "custom_response_body",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "9546916e-f881-491e-a574-5d4a18b962a0",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "await_response",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "f690d989-aab7-477a-8545-d7ff31009b25",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "v1",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "stopped"
+    },
+    {
+      "app_name": "Shuffle Workflow",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Run Incident Enrichment",
+      "name": "Shuffle Workflow",
+      "position": {
+        "x": 893.0676744246134,
+        "y": 696.0267277621442
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SUBFLOW",
+      "priority": 0,
+      "id": "d5b4ff4a-0a3a-44e3-9534-2f2090d0f68e",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "workflow",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "c301b024-26bf-40aa-b7e9-0054f3863889",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "1a4f3b22-994c-4618-9f54-5705e677275d",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0c50cc12-6e62-49c6-a143-bc72aac46479",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "{\"issue_key\":\"$http_1.body.key\"}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "user_apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "b2c852d9-5ece-406f-b578-18360b4379e4",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "startnode",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "f166b759-cdfc-4aea-918f-c834e465ab92",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "465129dc-2a01-49ee-9ea2-428fdc4df436",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "check_result",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "fb723628-433f-4a91-b2b1-5d45e3eb7dec",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_override",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4f5d8526-b6e5-4b96-beca-6c8a2acc015a",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "uninitialized"
+    },
+    {
+      "app_name": "Shuffle Workflow",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Run UEBA Source IP Lookup",
+      "name": "Shuffle Workflow",
+      "position": {
+        "x": 1171.9791004576066,
+        "y": 139.30708910300658
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SUBFLOW",
+      "priority": 0,
+      "id": "219bbd5c-928b-40f2-989b-89e5e340c372",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "workflow",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "d1dc803f-2411-401c-9d17-31919bcdb5d2",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "fee98b4f-ba2c-4227-ab0e-9f768107332f",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e2742073-c2a5-4992-9c5e-8b2997d5e1cd",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"issue\": {\"key\": \"$http_1.body.key\"},\n  \"entity\": \"$exec.entity\",\n  \"window_start\": \"$exec.window_start\",\n  \"window_end\": \"$exec.window_end\",\n  \"auth_group\": \"authentication_success\"\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "user_apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "cb4dc159-188b-4d7f-bb70-8eb23f8d37e3",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "startnode",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "535fd44d-f68c-4925-b523-5fc7fa16fd35",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "e10cfbe1-2667-4c18-a000-ed8bc75b23f9",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "check_result",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0c410530-eee6-42bf-8f69-75c1643c5711",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_override",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "4a28f729-5929-4417-b598-a2a2e21599e6",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "uninitialized"
+    },
+    {
+      "app_name": "Shuffle Workflow",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Run UEBA Failure Source IP Lookup",
+      "name": "Shuffle Workflow",
+      "position": {
+        "x": 1251.4179823550007,
+        "y": 290.40371797832853
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SUBFLOW",
+      "priority": 0,
+      "id": "69a5a712-5084-4760-bf02-7ce094b3786b",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "workflow",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "3f9ec1a9-2dd2-48dc-95dd-e54a608fa4cd",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "fee98b4f-ba2c-4227-ab0e-9f768107332f",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "05770c9f-d92c-4bfc-9752-e3c98575330f",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "{\n  \"issue\": {\"key\": \"$http_1.body.key\"},\n  \"entity\": \"$exec.entity\",\n  \"window_start\": \"$exec.window_start\",\n  \"window_end\": \"$exec.window_end\",\n  \"auth_group\": \"authentication_failed\"\n}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "user_apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a3b0d72f-9c90-4595-8530-324ff71b8956",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "startnode",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "a2c716a1-501f-4d1d-b6c1-452f7df29f15",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "e10cfbe1-2667-4c18-a000-ed8bc75b23f9",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "check_result",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "6e705334-2093-4c5a-bbed-d73e8ad0a016",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "true",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_override",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "0f05d34a-aff7-429d-91b1-1e53ee6d99ee",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "uninitialized"
+    },
+    {
+      "app_name": "Shuffle Workflow",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Run Failure Incident Enrichment",
+      "name": "Shuffle Workflow",
+      "position": {
+        "x": 1567.047917657569,
+        "y": 269.81232561869524
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SUBFLOW",
+      "priority": 0,
+      "id": "1487e454-d1fa-4175-99ab-09df32e93885",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "workflow",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "542c0a94-6194-404e-ad50-34de9ebe63d8",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "1a4f3b22-994c-4618-9f54-5705e677275d",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "72548d28-8057-4664-acf1-11e544fb708c",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "{\"issue_key\":\"$http_1.body.key\"}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "user_apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "833dc5fc-d982-46a1-a465-d8d1c461ceb2",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "startnode",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "cca30760-0832-4370-9fee-dcb63c33ad92",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "465129dc-2a01-49ee-9ea2-428fdc4df436",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "check_result",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "e023ffc0-4720-4e13-82bd-4963a0fa6102",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_override",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "ead5f5ac-cd5c-459b-b08c-78d5f5b57f64",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "uninitialized"
+    },
+    {
+      "app_name": "Shuffle Workflow",
+      "app_version": "1.0.0",
+      "is_valid": true,
+      "label": "Run Login Activity Incident Enrichment",
+      "name": "Shuffle Workflow",
+      "position": {
+        "x": 1483.1689201233412,
+        "y": 9.265271630013185
+      },
+      "execution_delay": 0,
+      "isStartNode": false,
+      "trigger_type": "SUBFLOW",
+      "priority": 0,
+      "id": "f296a964-8b98-4099-95a4-1ae9ce144e29",
+      "description": "",
+      "environment": "",
+      "errors": [],
+      "parameters": [
+        {
+          "name": "workflow",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "70195f43-a0fa-48f3-9b49-9ecdd98e2673",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "1a4f3b22-994c-4618-9f54-5705e677275d",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "argument",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "03321ab8-e889-40be-b30c-d6d1996c873d",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "{\"issue_key\":\"$http_1.body.key\"}",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "user_apikey",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "77f26933-1f7e-4d63-9a60-ccd9d3154165",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "startnode",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "27746c40-3011-4e3b-960c-b1611cfb99ec",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "465129dc-2a01-49ee-9ea2-428fdc4df436",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "check_result",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "143f2521-71d1-43c6-8d54-45a11a6ed080",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "false",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        },
+        {
+          "name": "auth_override",
+          "multiline": false,
+          "multiselect": false,
+          "variant": "",
+          "required": false,
+          "configuration": false,
+          "skip_multicheck": false,
+          "unique_toggled": false,
+          "hidden": false,
+          "id": "822e1f9a-e253-4294-85be-e23b5361eb77",
+          "schema": {
+            "type": ""
+          },
+          "description": "",
+          "example": "",
+          "value": "",
+          "action_field": "",
+          "custom_value": "",
+          "options": null
+        }
+      ],
+      "status": "uninitialized"
+    }
+  ],
+  "branches": [
+    {
+      "id": "a8b12b6b-88a2-405e-82c6-a9b1f7b1d6d7",
+      "source_id": "c672f333-e168-4698-9aa6-2e0cbd976595",
+      "destination_id": "2206bd04-bf87-4fa6-8b7c-532c8952dd08",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "7bf5ed77-d70a-43d9-8681-e0b3aea0cd6c",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$find_related_ticket.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "8f7ab570-26f9-4fb3-9849-e9feb0544213",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "6f1f0182-ac58-4755-a627-2823a51f3dd3",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "5b26322c-050d-45e6-90c5-260eb8fdb4e9",
+      "source_id": "f0d7cb9a-a143-46fc-b598-f4e45f348457",
+      "destination_id": "21a409c4-38c2-4196-a52c-cf0ac0064943",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "3e675436-9d90-4734-bed1-44a33a69a073",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$virustotal_v3_1.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "27643320-8a15-4e41-b8b1-0c820bf6277b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "22ab5a54-f4fc-42d3-a976-995fb9be9241",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "200",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "401e2c50-dc62-4450-ba3e-210514b3dfb8",
+      "source_id": "a7dd90f9-462c-44cc-b6f6-66f51ef86aef",
+      "destination_id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "label": "",
+      "conditions": []
+    },
+    {
+      "id": "181de056-667a-4490-9978-1c7635e6593f",
+      "source_id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "destination_id": "ab424bf2-79fa-4b02-af9c-5e76a0e624d5",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "9a100eda-4eac-4d47-a7dc-005bd0486c86",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_processed_ticket.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bdb61b1d-d5d0-46e3-8d02-d0b811b22932",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "84ffb29d-2337-4c2f-9bae-a8e0bc51c82b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4e20fe4-7aa9-4966-bd6f-351a1873f413",
+      "source_id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "destination_id": "d5b4ff4a-0a3a-44e3-9534-2f2090d0f68e",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "95a4a7f5-1de3-431d-b260-12f1e7bd2069",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_processed_ticket.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "9fec86a5-d73c-419e-bb5f-58cee66044c4",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "5eacb8f3-2af1-4f6c-8ceb-de318d4dcd59",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "60a19544-a0ca-4a45-b648-ac0607ac1ba9",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$exec.detector",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "35ee1a27-10a2-4377-971b-a6465c789559",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "does not equal",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "0abc912d-3733-42f4-9b7d-fadb7db2d5a2",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "User_Authentication_Failure_Anomaly",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "dd4c501d-c666-46eb-987e-15f01e55e04b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$exec.detector",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "8e05c0bb-7cb3-449d-adc1-9a5bb0f578d7",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "does not equal",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bc8dafd1-c36c-40f3-8476-4dd0f6aebc8b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "UEBA-SSH_Login_Activity_Anomaly",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ebc7c560-62e0-40ec-839e-2c88a03af660",
+      "source_id": "ab424bf2-79fa-4b02-af9c-5e76a0e624d5",
+      "destination_id": "258f21de-b3d1-4993-8cd1-b5468d084bef",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "cd91f3b0-353b-4d9d-8446-5ecc6722ddae",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_source_ip.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "07329f76-cbbb-4216-aad4-5ed7ecaf8e34",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "a679576b-d956-46df-9e6b-d8540964f1b1",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "9b2eba14-b7aa-41ce-a982-730cc4188f11",
+      "source_id": "21a409c4-38c2-4196-a52c-cf0ac0064943",
+      "destination_id": "a819a94d-2ddf-48ba-a603-85c594611945",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "83980766-fbe8-46a5-b383-63f6903096bf",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$add_virustotal_note.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "e48b598b-aa88-41c0-ac97-9e6e7b1cc32c",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "8a6e3fd0-ed19-4163-b7b5-41a744e625c5",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "201",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b13bc9a1-4c62-4222-a6d0-0c53e8010e56",
+      "source_id": "258f21de-b3d1-4993-8cd1-b5468d084bef",
+      "destination_id": "842bae0e-b4fb-446e-8bfd-698f971b3973",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "6d3997d7-2044-435b-95f4-a5d8bd3bd0c0",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$add_internal_note.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "c3135d19-85bb-4411-b341-66bd8012acec",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "4fdab9c5-82bf-4996-96f3-3e53a2c126bc",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "201",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "a965ffe3-e117-42f4-a41c-8f21aec5f97c",
+      "source_id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "destination_id": "c672f333-e168-4698-9aa6-2e0cbd976595",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "0ed4e48e-ebe9-4a8b-96f3-000b49654178",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$http_1.body.fields.customfield_10101",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bcef9e16-6be2-41de-a268-267fbd389615",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "contains",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "648edd4e-d052-4e0f-aa21-af08b3c240e4",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "mss:corr:",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d6e27ff-4716-4398-a682-8d66dcae7a34",
+      "source_id": "e8c588e0-c456-4380-b16d-88bc2f4be78e",
+      "destination_id": "a7dd90f9-462c-44cc-b6f6-66f51ef86aef",
+      "label": "",
+      "conditions": []
+    },
+    {
+      "id": "d9c75edb-4a6e-4b72-b473-8ac2899e6f17",
+      "source_id": "c672f333-e168-4698-9aa6-2e0cbd976595",
+      "destination_id": "3d68bf34-a1fa-4238-8cb5-0fe35b47f503",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "3cef9380-2544-453d-9f2f-e19881649ee6",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$find_related_ticket.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "a4872c3f-c269-45ae-a85c-ea725509cb64",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "8c91e7f4-b348-46a8-8577-b178dcae91db",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "true",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "7552002c-3139-4d31-8671-657b15d587b5",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$http_1.body.key",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "97d2063f-d7e9-4dd3-bed9-cfb3b49ade9f",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "does not equal",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bf8a3b7e-0180-4858-9cd9-a33149c4ae06",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$find_related_ticket.value",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "af8209a1-40cb-4b17-8af4-8b8e8ab0c570",
+      "source_id": "3d68bf34-a1fa-4238-8cb5-0fe35b47f503",
+      "destination_id": "9adb47e8-e441-459d-8cba-eedbd1976cae",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "a0c845cc-b14c-49b2-a5eb-4f3164a64b79",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$read_anchor_ticket.status",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "8cb4caba-d87e-4c88-a82f-8f641bdf0ee4",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "bcba9d4c-10ce-4382-ace5-fcab510675e0",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "200",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "4c94d0e0-2142-407c-8153-a4557756cab6",
+      "source_id": "9adb47e8-e441-459d-8cba-eedbd1976cae",
+      "destination_id": "1d292d0d-4ee6-4dbd-aafe-6de0730b34d6",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "cb4204b3-2771-495f-b6b0-df9eaf89c093",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_correlation_window",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "a76cdbc8-2822-40cf-9c35-bdd31a3694f0",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "ff0bf822-e29c-49c6-80f0-d2bfe39c7a4f",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "link",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "fabc3bc3-9c84-4850-b58c-a3aceef1e554",
+      "source_id": "9adb47e8-e441-459d-8cba-eedbd1976cae",
+      "destination_id": "35f155bf-cc41-4033-9f16-b91d6c265a79",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "97901a84-a182-4306-b7af-0865719dc28e",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_correlation_window",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "76ccc243-3922-45fe-bd0f-adf2eb16bb4b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "8bbf319f-5157-43aa-9447-d5d74bbd974b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "refresh",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bcf900ad-5a9a-448e-a47f-956df5184a40",
+      "source_id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "destination_id": "219bbd5c-928b-40f2-989b-89e5e340c372",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "7a9e5fb4-d0f7-4064-b3c8-acf61715d29b",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_processed_ticket.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "7960228b-e03e-4cec-b0fd-86ba2993d8a9",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "318084df-093e-4381-adac-87937fafeab6",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "eb8f338f-d92d-4732-aa22-430bbb897ffc",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$exec.detector",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "80c8fa2b-4e96-41df-ae79-a5514c04ded9",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "4d290ee3-17fc-4a20-97b1-6aa767adda3c",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "UEBA-SSH_Login_Activity_Anomaly",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "8705f426-6656-43e3-82ed-5c923b3a9aac",
+      "source_id": "401f610b-3ec3-4e9e-9764-fa3c4ab016e7",
+      "destination_id": "69a5a712-5084-4760-bf02-7ce094b3786b",
+      "label": "",
+      "conditions": [
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "da49cff4-2635-4452-9776-f97b5ce54f0f",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$check_processed_ticket.found",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "97f55fc9-fbb3-480c-8a98-e72ebffddfd7",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "171cc179-f011-4274-8115-0f5b4b8e6bb1",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "false",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        },
+        {
+          "source": {
+            "name": "source",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "9cdf5aed-f0de-4296-85de-4af0893c7b30",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "$exec.detector",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "condition": {
+            "name": "condition",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "63449b69-471b-426c-990f-fad78e30890f",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "equals",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          },
+          "destination": {
+            "name": "destination",
+            "multiline": false,
+            "multiselect": false,
+            "variant": "STATIC_VALUE",
+            "required": false,
+            "configuration": false,
+            "skip_multicheck": false,
+            "unique_toggled": false,
+            "hidden": false,
+            "id": "df74f35d-2aa0-4d9c-9a8b-8eb763f3ff0d",
+            "schema": {
+              "type": ""
+            },
+            "description": "",
+            "example": "",
+            "value": "User_Authentication_Failure_Anomaly",
+            "action_field": "",
+            "custom_value": "",
+            "options": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "7a081121-6594-44d0-936a-b5b9c64dfa54",
+      "source_id": "69a5a712-5084-4760-bf02-7ce094b3786b",
+      "destination_id": "1487e454-d1fa-4175-99ab-09df32e93885",
+      "label": "",
+      "conditions": []
+    },
+    {
+      "id": "8506143a-a475-44e7-8a11-f6fa0876e3c9",
+      "source_id": "219bbd5c-928b-40f2-989b-89e5e340c372",
+      "destination_id": "f296a964-8b98-4099-95a4-1ae9ce144e29",
+      "label": "",
+      "conditions": []
+    }
+  ],
+  "public": false,
+  "owner": "",
+  "org_id": "",
+  "description": "",
+  "comments": [],
+  "workflow_variables": [],
+  "example_argument": "",
+  "errors": []
+}

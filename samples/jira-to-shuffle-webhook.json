@@ -1,0 +1,7 @@
+{
+  "issue": {"key": "DEMO-1"},
+  "detector": "User_Authentication_Failure_Anomaly",
+  "entity": "demo-user-a",
+  "window_start": "1796986200000",
+  "window_end": "1796986800000"
+}

@@ -1,0 +1,128 @@
+{
+  "name": "MSS - Set Response Target",
+  "canOtherRuleTrigger": false,
+  "trigger": {
+    "component": "TRIGGER",
+    "type": "jira.issue.field.changed",
+    "schemaVersion": 2,
+    "value": {
+      "eventFilters": [
+        "REPLACE_WITH_JIRA_EVENT_SCOPE"
+      ],
+      "changeType": "ANY_CHANGE",
+      "fields": [
+        {
+          "value": "Agent Name",
+          "type": "fieldName"
+        },
+        {
+          "value": "Response Action",
+          "type": "fieldName"
+        }
+      ],
+      "actions": []
+    },
+    "conditions": [],
+    "children": []
+  },
+  "components": [
+    {
+      "component": "ACTION",
+      "type": "jira.issue.refresh.issue",
+      "schemaVersion": 1,
+      "value": {
+        "delayMs": null
+      },
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "CONDITION",
+      "type": "jira.comparator.condition",
+      "schemaVersion": 1,
+      "value": {
+        "first": "{{issue.issueType.id}}",
+        "second": "10003",
+        "operator": "EQUALS"
+      },
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "CONDITION",
+      "type": "jira.issue.condition",
+      "schemaVersion": 3,
+      "value": {
+        "selectedField": {
+          "type": "NAME",
+          "value": "Response Action"
+        },
+        "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+        "comparison": "EQUALS",
+        "compareValue": {
+          "type": "NAME",
+          "modifier": null,
+          "value": "Monitor Only",
+          "multiValue": false,
+          "source": null
+        }
+      },
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "CONDITION",
+      "type": "jira.issue.condition",
+      "schemaVersion": 3,
+      "value": {
+        "selectedField": {
+          "type": "NAME",
+          "value": "Agent Name"
+        },
+        "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:readonlyfield",
+        "comparison": "NOT_EMPTY",
+        "compareValue": null
+      },
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "CONDITION",
+      "type": "jira.issue.condition",
+      "schemaVersion": 3,
+      "value": {
+        "selectedField": {
+          "type": "NAME",
+          "value": "Response Target"
+        },
+        "selectedFieldType": "com.atlassian.jira.plugin.system.customfieldtypes:textfield",
+        "comparison": "EMPTY",
+        "compareValue": null
+      },
+      "conditions": [],
+      "children": []
+    },
+    {
+      "component": "ACTION",
+      "type": "jira.issue.edit",
+      "schemaVersion": 12,
+      "value": {
+        "operations": [
+          {
+            "field": {
+              "type": "NAME",
+              "value": "Response Target"
+            },
+            "fieldType": "com.atlassian.jira.plugin.system.customfieldtypes:textfield",
+            "type": "SET",
+            "value": "{{issue.customfield_10094}}"
+          }
+        ],
+        "advancedFields": null,
+        "sendNotifications": true
+      },
+      "conditions": [],
+      "children": []
+    }
+  ]
+}

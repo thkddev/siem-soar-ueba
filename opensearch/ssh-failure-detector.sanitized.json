@@ -1,0 +1,92 @@
+{
+  "name": "User_Authentication_Failure_Anomaly",
+  "description": "Phát hiện số lần đăng nhập SSH thất bại tăng bất thường theo từng tài khoản.",
+  "time_field": "timestamp",
+  "indices": [
+    "wazuh-alerts-*"
+  ],
+  "filter_query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "agent.id": {
+              "value": "000",
+              "boost": 1
+            }
+          }
+        },
+        {
+          "term": {
+            "rule.groups": {
+              "value": "sshd",
+              "boost": 1
+            }
+          }
+        },
+        {
+          "term": {
+            "rule.groups": {
+              "value": "authentication_failed",
+              "boost": 1
+            }
+          }
+        }
+      ],
+      "adjust_pure_negative": true,
+      "boost": 1
+    }
+  },
+  "window_delay": {
+    "period": {
+      "interval": 1,
+      "unit": "Minutes"
+    }
+  },
+  "shingle_size": 8,
+  "schema_version": 0,
+  "feature_attributes": [
+    {
+      "feature_name": "failed_login_count",
+      "feature_enabled": true,
+      "aggregation_query": {
+        "failed_login_count": {
+          "value_count": {
+            "field": "timestamp"
+          }
+        }
+      }
+    }
+  ],
+  "recency_emphasis": 2560,
+  "history": 40,
+  "category_field": [
+    "data.dstuser"
+  ],
+  "detection_interval": {
+    "period": {
+      "interval": 5,
+      "unit": "Minutes"
+    }
+  },
+  "detector_type": "MULTI_ENTITY",
+  "rules": [
+    {
+      "action": "IGNORE_ANOMALY",
+      "conditions": [
+        {
+          "feature_name": "failed_login_count",
+          "threshold_type": "ACTUAL_OVER_EXPECTED_RATIO",
+          "operator": "LTE",
+          "value": 0.2
+        },
+        {
+          "feature_name": "failed_login_count",
+          "threshold_type": "EXPECTED_OVER_ACTUAL_RATIO",
+          "operator": "LTE",
+          "value": 0.2
+        }
+      ]
+    }
+  ]
+}

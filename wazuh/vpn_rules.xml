@@ -1,0 +1,9 @@
+<group name="vpn_authentication,">
+  <rule id="100120" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="event_type" type="pcre2">^vpn_login$</field>
+    <field name="outcome" type="pcre2">^success$</field>
+    <field name="event_time" type="pcre2">^\d{4}-\d{2}-\d{2}T(?:0[0-7]|1[89]|2[0-3]):[0-5]\d:[0-5]\d\+07:00$</field>
+    <description>VPN: Successful login outside business hours</description>
+  </rule>
+</group>
